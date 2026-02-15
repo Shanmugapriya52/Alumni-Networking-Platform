@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Register - Alumni Networking</title>
+<style>
+    * { box-sizing: border-box; margin:0; padding:0; font-family: sans-serif; }
+    body {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(rgba(26,26,46,0.7), rgba(26,26,46,0.7)), url('img1.jpg') no-repeat center center fixed;
+        background-size: cover;
+        color: #fff;
+    }
+
+    #form-container {
+        background: rgba(255,255,255,0.12);
+        backdrop-filter: blur(15px);
+        padding: 50px 45px;
+        border-radius: 25px;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        width: 550px;
+        max-width: 95%;
+        animation: slideFade 1s ease-in-out;
+    }
+
+    @keyframes slideFade {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0);}
+    }
+
+    h1 {
+        text-align: center;
+        font-size: 32px;
+        margin-bottom: 15px;
+        color: #fff;
+        text-shadow: 2px 2px 5px rgba(0,0,0,0.7);
+    }
+
+    h1 span {
+        display: block;
+        font-size: 16px;
+        font-weight: 400;
+        color: #f0f0f0;
+        text-shadow: 1px 1px 3px rgba(0,0,0,0.6);
+        margin-top: 10px;
+    }
+
+    h2 {
+        text-align: center;
+        margin: 25px 0 20px 0;
+        font-weight: 600;
+        color: #f0f0f0;
+    }
+
+    .instructions {
+        background: rgba(255, 255, 255, 0.15);
+        padding: 20px 25px;
+        border-radius: 20px;
+        margin-bottom: 30px;
+        font-size: 15px;
+        line-height: 1.6;
+        color: #f0f0f0;
+        text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+    }
+
+    .instructions ul {
+        margin-top: 10px;
+        padding-left: 20px;
+    }
+
+    form input[type="text"],
+    form input[type="email"],
+    form input[type="password"] {
+        width: 100%;
+        padding: 15px 18px;
+        margin-bottom: 18px;
+        border-radius: 12px;
+        border: none;
+        outline: none;
+        font-size: 16px;
+        background: rgba(255,255,255,0.2);
+        color: #fff;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(6px);
+    }
+
+    form input::placeholder {
+        color: #ddd;
+    }
+
+    form input:focus {
+        background: rgba(255,255,255,0.3);
+        box-shadow: 0 0 12px rgba(255,255,255,0.5);
+    }
+
+    #role {
+        margin-bottom: 20px;
+    }
+
+    #role label {
+        margin-right: 18px;
+        font-size: 15px;
+        cursor: pointer;
+    }
+
+    form input[type="submit"] {
+        width: 100%;
+        padding: 15px;
+        border: none;
+        border-radius: 15px;
+        background: linear-gradient(90deg,#ff6a00,#ee0979);
+        color: #fff;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    }
+
+    form input[type="submit"]:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 25px rgba(0,0,0,0.6);
+    }
+
+    #login-link {
+        text-align: center;
+        margin-top: 18px;
+        font-size: 15px;
+    }
+
+    #login-link a {
+        color: #fff;
+        font-weight: bold;
+        text-decoration: underline;
+    }
+
+    #login-link a:hover {
+        color: #ff6a00;
+    }
+</style>
+</head>
+<body>
+<div id="form-container">
+    <h1>Welcome to Alumni Network ❤️
+        <span>Connect with alumni, students, and the ESEC community. Share experiences, stay updated with events and reunions 🎓</span>
+    </h1>
+
+    <div class="instructions">
+        ✨ Benefits of joining:
+        <ul>
+            <li>💬 Connect and chat with alumni & students.</li>
+            <li>📚 Join groups and share posts or updates.</li>
+            <li>🎯 Get updates on events, jobs, and reunions.</li>
+            <li>🎉 Be part of our growing community network.</li>
+        </ul>
+    </div>
+
+    <h2>Register</h2>
+    <form method="POST" action="register.php">
+        <input type="text" name="id" placeholder="ID" required>
+        <input type="text" name="name" placeholder="Full Name" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="text" name="batch" placeholder="Batch" required>
+        <input type="text" name="dep" placeholder="Department" required>
+
+        <div id="role">
+            <label>Role:</label>
+            <label>Alumni <input type="radio" name="r1" value="alumni" required></label>
+            <label>Student <input type="radio" name="r1" value="student"></label>
+            <label>Faculty <input type="radio" name="r1" value="faculty"></label>
+        </div>
+        <input type="password" name="pass" placeholder="Password" required maxlength="20">
+        <input type="text" name="company" placeholder="Company" required>
+
+        <input type="submit" name="register" value="Register">
+    </form>
+
+    <div id="login-link">
+        Already have an account? <a href="login.html">Login here</a>
+    </div>
+</div>
+</body>
+</html>
